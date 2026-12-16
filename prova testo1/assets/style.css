@@ -1,0 +1,225 @@
+/* il font variabile Unica: l'asse wght è lo spessore, da 100 a 900 */
+@font-face {
+  font-family: "Unica Var";
+  src: url("unica.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-style: normal;
+}
+
+* {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #dddddd;
+  color: #6d6d6d;
+  touch-action: none;
+}
+
+.title {
+  font-weight: bold;
+}
+
+#info {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin: 0;
+  line-height: 14px;
+}
+
+#info p {
+  margin: 0;
+}
+
+.stage {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: relative;
+  height: min(60vh, calc((100vw - 80px) * 10 / 7));
+  max-height: 60vh;
+  aspect-ratio: 7 / 10;
+}
+
+@media (max-width: 768px) {
+  .frame {
+    width: min(70vw, calc(60vh * 7 / 10));
+    max-width: 70vw;
+    height: auto;
+  }
+}
+
+#sheet {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #000000;
+}
+
+.crop {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.tl {
+  left: 0;
+  top: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.tr {
+  right: 0;
+  top: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-bottom: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+.bl {
+  left: 0;
+  bottom: -18px;
+  border-right: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(-100%);
+}
+
+.br {
+  right: 0;
+  bottom: -18px;
+  border-left: 1px solid #8a8a8a;
+  border-top: 1px solid #8a8a8a;
+  transform: translateX(100%);
+}
+
+/* GRIGLIA TIPOGRAFICA A PAGINA PIENA IN FLEXBOX STANDARD */
+.grid-poster {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.band {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid #000000;
+}
+
+.band:last-child {
+  border-bottom: none;
+}
+
+.cell {
+  height: 100%;
+  border-right: 1px solid #000000;
+  overflow: hidden;
+}
+
+.cell:last-child {
+  border-right: none;
+}
+
+/* ALTEZZA DINAMICA DELLE 5 FASCE */
+.band-1 { animation: bandTall   8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+.band-2 { animation: bandShort  8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+.band-3 { animation: bandThin   8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+.band-4 { animation: bandShort  8s cubic-bezier(0.8, 0, 0.2, 1) infinite; animation-delay: -4s; }
+.band-5 { animation: bandTall   8s cubic-bezier(0.8, 0, 0.2, 1) infinite; animation-delay: -4s; }
+
+@keyframes bandTall {
+  0%, 100% { flex: 3.2; }
+  50%      { flex: 1.0; }
+}
+
+@keyframes bandShort {
+  0%, 100% { flex: 1.0; }
+  50%      { flex: 3.2; }
+}
+
+@keyframes bandThin {
+  0%, 100% { flex: 0.7; }
+  50%      { flex: 1.6; }
+}
+
+/* LARGHEZZA DINAMICA DELLE COLONNE NELLE FASCE */
+.col-a { animation: colExpand   8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+.col-b { animation: colSpacer   8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+.col-c { animation: colCompress 8s cubic-bezier(0.8, 0, 0.2, 1) infinite; }
+
+@keyframes colExpand {
+  0%, 100% { flex: 4.5; }
+  50%      { flex: 0.8; }
+}
+
+@keyframes colSpacer {
+  0%, 100% { flex: 0.5; }
+  50%      { flex: 1.4; }
+}
+
+@keyframes colCompress {
+  0%, 100% { flex: 0.8; }
+  50%      { flex: 4.5; }
+}
+
+/* ALLINEAMENTO STANDARD DEL GLIFO NELLA CELLA */
+.box-fit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph {
+  font-family: "Unica Var", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-variation-settings: "wght" 100;
+  font-size: 14vh;
+  line-height: 0.75;
+  color: #000000;
+}
+
+/* DEFORMAZIONE DEL GLIFO SINCRONIZZATA CON LA CELLA (Solo font-variation-settings + transform) */
+.anim-expand {
+  animation: glyphExpand 8s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+}
+
+.anim-compress {
+  animation: glyphCompress 8s cubic-bezier(0.8, 0, 0.2, 1) infinite;
+}
+
+@keyframes glyphExpand {
+  0%, 100% {
+    font-variation-settings: "wght" 900;
+    transform: scaleX(2.2) scaleY(1.35);
+  }
+  50% {
+    font-variation-settings: "wght" 100;
+    transform: scaleX(0.35) scaleY(0.55);
+  }
+}
+
+@keyframes glyphCompress {
+  0%, 100% {
+    font-variation-settings: "wght" 100;
+    transform: scaleX(0.35) scaleY(0.55);
+  }
+  50% {
+    font-variation-settings: "wght" 900;
+    transform: scaleX(2.2) scaleY(1.35);
+  }
+}
